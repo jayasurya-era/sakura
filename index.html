@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Code Sakura — 3D</title>
+  <link rel="stylesheet" href="style.css?v=4" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main id="app">
+    <canvas id="sakura"></canvas>
+
+    <!-- Top Floating HUD -->
+    <div class="hud-top">
+      <div class="camera-presets" aria-label="Camera views">
+        <button class="cam-btn active" data-cam="default">Tree</button>
+        <button class="cam-btn" data-cam="torii">Torii</button>
+        <button class="cam-btn" data-cam="bridge">Bridge</button>
+        <button class="cam-btn" data-cam="canopy">Canopy</button>
+      </div>
+
+      <div class="hud-right">
+        <span class="stage-hint">Drag to orbit · Scroll to zoom · Move mouse for wind</span>
+        <button class="chrome-btn" id="replay-btn" title="Replay growth animation">↻ Replay</button>
+      </div>
+    </div>
+
+    <!-- Bottom Floating Stage Progress Bar -->
+    <footer class="stage-bar">
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="stage-controls">
+        <div class="stages" role="tablist" aria-label="Growth stages">
+          <button class="stage-pill active" data-stage="0">• Skeleton</button>
+          <button class="stage-pill" data-stage="1">• Wood</button>
+          <button class="stage-pill" data-stage="2">• Blossoms</button>
+          <button class="stage-pill" data-stage="3">• Petals</button>
+        </div>
+        <div class="timer" id="timer">00:00</div>
+      </div>
+    </footer>
+  </main>
+
+  <script type="module" src="sakura.js?v=4"></script>
+</body>
+</html>
